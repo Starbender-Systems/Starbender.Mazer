@@ -1,8 +1,28 @@
 # Release notes
 
+## 1.1.1 (unreleased)
+
+This source checkout prepares the Mazer patch version **1.1.1**, advancing from **1.1.0** across all seven packages in the [package map](packages.md). Assembly and file versions advance to **1.1.1.0**. Package readmes, the consumer catalog, installation examples, and coding-agent guidance now use the same version.
+
+The compatibility baseline remains **.NET 10**, **ABP 10.0.2**, and **MudBlazor 8.6.0**. The patch preparation changes version metadata and documentation; no runtime API or database migration is required. The current source also includes the demo Moment update to **2.31.0** and the shared consumer plugin's Claude Code and Copilot support described below.
+
+When the selected build is available in your configured feed, align all directly referenced Mazer packages across server, client, and account/AuthServer projects to the same version. Development publishing uses versions such as `1.1.1-prerelease-<run>`. Rebuild and run the application's established checks, including any explicitly pinned assembly versions. See [installation](installation.md) for theme adoption and replacement.
+
+Publication follows the existing development-to-main release process; this preparation does not establish package-feed availability. Bundle provenance records the source revision used for packaging. To recover from an application upgrade, restore its previous Mazer references and lockfiles together, then restore and rebuild.
+
+## Consumer plugin 0.3.1 (unreleased)
+
+The consumer bundle updates its source baseline, package catalog, installation examples, and shared skill to **Mazer 1.1.1**. Its version advances independently from **0.3.0 to 0.3.1** because the bundled guidance changed. Host metadata and the single shared skill structure are preserved. Historical host verification in [agent setup](agent-setup.md) used the 0.3.0 preview; it does not establish live client acceptance of 0.3.1.
+
+## Consumer plugin 0.3.0 (unreleased)
+
+The consumer bundle adds generated Claude Code plugin metadata and a marketplace shared by Claude Code and GitHub Copilot CLI. OpenAI/Codex packaging is preserved. All hosts use one skill and one set of recipes; Copilot IDE and cloud users can import that complete skill into their application's `.github/skills` directory. See [coding-agent setup](agent-setup.md) for installation and verification.
+
+Host metadata is derived from the canonical plugin name, version, description, repository, author, and marketplace name. This release changes no Mazer packages or runtime contracts. Bundle tests cover extraction, host metadata, portable links, provenance hashes, and standalone repository-skill use; live host acceptance remains a separate check.
+
 ## 1.1.0 (unreleased)
 
-This source checkout prepares the next Mazer minor version, advancing the library from **1.0.4 to 1.1.0**. All seven packages in the [package map](packages.md) share version **1.1.0**; assembly and file versions advance to **1.1.0.0**. This note does not assert that packages or a release tag have been published.
+The preceding minor-version preparation advanced the library from **1.0.4 to 1.1.0**. All seven packages in that preparation shared version **1.1.0**; assembly and file versions advanced to **1.1.0.0**. This note does not assert that packages or a release tag have been published.
 
 The compatibility baseline remains **.NET 10**, **ABP 10.0.2**, and **MudBlazor 8.6.0**. This version preparation introduces no runtime API, module, theme-name, asset-path, database, or dependency-baseline changes. It aligns package metadata, NuGet readmes, catalog declarations, installation examples, and consumer guidance. Consumer plugin **0.2.2** carries the updated guidance and has its own version lifecycle.
 

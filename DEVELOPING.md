@@ -23,7 +23,7 @@ Keep theme/module APIs, asset paths, authentication/navigation behavior, and ABP
 
 Package projects use [src/Directory.Build.props](src/Directory.Build.props), which imports the root [Directory.Build.props](Directory.Build.props). Central package versions for `src/` live in [Directory.Packages.props](Directory.Packages.props); demos have their own [build properties](demo/Directory.Build.props) and [package versions](demo/Directory.Packages.props). Both sets must be considered for dependency changes. [configureawait.props](configureawait.props) adds Fody references in Release builds where imported.
 
-The source package baseline declares Mazer `1.1.0`, ABP `10.0.2`, and MudBlazor `8.6.0`. Inspect the version files for the current values; avoid unrelated dependency or release-version changes during maintenance. Demo `package.json` and `yarn.lock` files govern their client libraries. Generated `bin/`, `obj/`, and `artifacts/` output is ignored; update client libraries through their tooling rather than hand-editing vendored `wwwroot/libs/` files.
+The source package baseline declares Mazer `1.1.1`, ABP `10.0.2`, and MudBlazor `8.6.0`. Inspect the version files for the current values; avoid unrelated dependency or release-version changes during maintenance. Demo `package.json` and `yarn.lock` files govern their client libraries. Generated `bin/`, `obj/`, and `artifacts/` output is ignored; update client libraries through their tooling rather than hand-editing vendored `wwwroot/libs/` files.
 
 The root `VersionPrefix` controls all seven source package versions and their assembly/file versions. Keep the consumer catalog, installation examples, package readmes, and [release notes](docs/consumers/release-notes.md) aligned when preparing a library release. The consumer plugin has an independent version; update it when its bundled guidance changes. Demo application/frontend versions and third-party package versions are independent of the library version.
 
@@ -58,16 +58,17 @@ dotnet format Starbender.Mazer.slnx --verify-no-changes --no-restore --include s
 
 Follow [.editorconfig](.editorconfig). Formatting is not currently enforced by a dedicated CI step; do not run an unscoped formatting rewrite as part of unrelated work.
 
-No automated test projects or test runner configuration are currently present. A successful `dotnet test` with no discovered tests is not test evidence. Build the affected packages and demos, then smoke-test affected UI behavior: layout, navigation, login/logout, localization, theme switching, and asset loading as applicable. Report which hosts and flows were exercised and any runtime prerequisites that prevented checks.
+No automated .NET test projects or .NET test runner configuration are currently present. A successful `dotnet test` with no discovered tests is not test evidence. Build the affected packages and demos, then smoke-test affected UI behavior: layout, navigation, login/logout, localization, theme switching, and asset loading as applicable. Report which hosts and flows were exercised and any runtime prerequisites that prevented checks. Consumer packaging has a standalone Python unittest suite described below.
 
 The consumer guides have a separate validation executable, outside the solution. With Python 3.11+ and .NET 10, run:
 
 ```powershell
 py -3.12 tools/check_consumer_recipes.py
 py -3.12 tools/consumer_tooling.py validate . --inventory artifacts/consumer/inventory.json
+py -3.12 tools/test_consumer_tooling.py
 ```
 
-This compiles marked C#/Razor examples throughout the consumer guides against source packages, checks theme configuration/serialization (including absent settings and invalid JSON) and explicit default selection, and emits an exported-type inventory for catalog validation. It does not run an application or verify browser/authentication behavior. See [consumer-tooling maintenance](docs/consumers/maintenance.md) for packaging, version updates, and the remaining runtime checks. Maintain the catalog, recipes, and plugin version together when consumer-facing capabilities change.
+These commands compile marked C#/Razor examples throughout the consumer guides against source packages, check theme configuration/serialization (including absent settings and invalid JSON) and explicit default selection, and emit an exported-type inventory for catalog validation. The bundle tests verify extracted OpenAI/Codex, Claude Code, and Copilot metadata and shared skill portability without installing into user agents. They do not run an application or verify live agent discovery or browser/authentication behavior. See [consumer-tooling maintenance](docs/consumers/maintenance.md) for packaging, version updates, and the remaining runtime checks. Maintain the catalog, recipes, and plugin version together when consumer-facing capabilities change.
 
 ## Running demos and working with data
 
@@ -104,7 +105,7 @@ dotnet run --project demo/WebAssembly/Mazer.WebAssemblyDemo.Blazor/Mazer.WebAsse
 
 - [.NET path instructions](.github/instructions/dotnet.instructions.md) cover C#, Razor/Blazor, project/solution files, and build/dependency properties.
 - [Database path instructions](.github/instructions/database.instructions.md) cover demo EF models, migration services, migrations, and SQL.
-- [Test path instructions](.github/instructions/tests.instructions.md) cover future test projects; there is no test suite yet.
+- [Test path instructions](.github/instructions/tests.instructions.md) cover the consumer-tooling Python tests and future .NET test projects.
 
 Future decisions: select any pinned Node/Yarn/ABP CLI versions and define an automated test strategy. These are not established requirements in this bootstrap.
 
