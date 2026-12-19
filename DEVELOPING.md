@@ -31,7 +31,7 @@ The root `VersionPrefix` controls all seven source package versions and their as
 
 Run the following commands from the repository root unless stated otherwise.
 
-- .NET 10 SDK: all projects target `net10.0`; CI selects `10.0.x`. There is no `global.json` pin.
+- All projects target `net11.0`. CI selects the `11.0.x` SDK. There is no `global.json` pin.
 - Demo client-library setup additionally uses Node.js, Yarn, and the ABP CLI (`abp`). See each demo README and its lockfile for the existing setup; this repository does not pin those tool versions globally.
 - Demo runtime setup requires SQL Server and local development HTTPS configuration. Building the packages does not require migrating a database.
 - Shared snapshot tooling requires Python 3.11+ and a local `engineering-standards` checkout. On Windows, `py -3.12` selects a suitable interpreter even when `python` resolves to an older version.
@@ -60,7 +60,7 @@ Follow [.editorconfig](.editorconfig). Formatting is not currently enforced by a
 
 No automated .NET test projects or .NET test runner configuration are currently present. A successful `dotnet test` with no discovered tests is not test evidence. Build the affected packages and demos, then smoke-test affected UI behavior: layout, navigation, login/logout, localization, theme switching, and asset loading as applicable. Report which hosts and flows were exercised and any runtime prerequisites that prevented checks. Consumer packaging has a standalone Python unittest suite described below.
 
-The consumer guides have a separate validation executable, outside the solution. With Python 3.11+ and .NET 10, run:
+The consumer guides have a separate validation executable, outside the solution. With Python 3.11+ and .NET 11, run:
 
 ```powershell
 py -3.12 tools/check_consumer_recipes.py

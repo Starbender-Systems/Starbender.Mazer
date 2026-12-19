@@ -3,10 +3,13 @@
     <Import Project="..\..\configureawait.props" />
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" />
+        <PackageReference Include="Microsoft.AspNetCore.WebUtilities" />
         <PackageReference Include="Volo.Abp.AspNetCore.Components.WebAssembly.Theming" />
         <PackageReference Include="Volo.Abp.Http.Client.IdentityModel.WebAssembly" />
         <ProjectReference Include="..\Starbender.Mazer.WebAssembly.Bundling\Starbender.Mazer.WebAssembly.Bundling.csproj" />

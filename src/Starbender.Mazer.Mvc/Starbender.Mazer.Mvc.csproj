@@ -3,7 +3,7 @@
   <Import Project="..\..\configureawait.props" />
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <AssemblyName>Starbender.Mazer.Mvc</AssemblyName>
     <PackageId>Starbender.Mazer.Mvc</PackageId>
@@ -18,6 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="MudBlazor" />
     <PackageReference Include="Volo.Abp.AspNetCore.Mvc.UI.MultiTenancy" />
     <PackageReference Include="Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared" />

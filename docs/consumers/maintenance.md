@@ -6,7 +6,7 @@ Update capability routes, package versions, source evidence, and affected recipe
 
 Keep `plugins/starbender-mazer-consumer/plugin.json`, its skill's `SKILL.md`, `docs/consumers/`, and `.agents/plugins/marketplace.json` as the authoring sources. The plugin's `author.name` is the marketplace owner (currently the repository CODEOWNER). The bundler generates `.claude-plugin/marketplace.json` for Claude Code and Copilot CLI and `plugins/starbender-mazer-consumer/.claude-plugin/plugin.json` from that metadata. Do not maintain an authored Claude manifest or duplicate skills/recipes per host. Copilot CLI uses the root Agent Plugins manifest; Copilot IDE/cloud users can copy the complete bundled skill as described in [agent setup](agent-setup.md). Generated adapters are bundle output, so source-checkout marketplace installation is not the supported installation path.
 
-Run from the repository root with Python 3.11+ and the .NET 10 SDK (on Windows, `py -3.12` can replace `python`):
+Run from the repository root with Python 3.11+ and the .NET 11 SDK (on Windows, `py -3.12` can replace `python`):
 
 ```text
 python tools/check_consumer_recipes.py

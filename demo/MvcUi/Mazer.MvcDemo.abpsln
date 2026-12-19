@@ -4,7 +4,7 @@
   "versions": {
     "AbpFramework": "10.0.2",
     "AbpStudio": "2.1.9",
-    "TargetDotnetFramework": "net10.0"
+    "TargetDotnetFramework": "net11.0"
   },
   "modules": {
     "Mazer.MvcDemo": {

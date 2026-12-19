@@ -2,7 +2,7 @@
 
 This is the canonical installation and theme-replacement guide for existing ABP **MVC/Razor Pages, Blazor Server, WebAssembly, and Blazor WebApp** applications. It covers migration from **Basic Theme, LeptonX, and LeptonX Lite**. Use this sequence with the linked hosting recipes; the recipes describe host-specific code and assets.
 
-The current source declares Mazer **1.1.1**, **net10.0**, ABP **10.0.2**, and MudBlazor **8.6.0**. Select a published Mazer version compatible with your application's resolved dependencies. Source version declarations do not establish feed availability or compatibility with other ABP/MudBlazor versions. See [version evidence](adoption.md#establish-version-evidence), the [package map](packages.md), and [release notes](release-notes.md).
+The current source declares Mazer **1.1.1**, **net11.0**, ABP **10.0.2**, and MudBlazor **8.6.0**. Select a published Mazer version compatible with your application's resolved dependencies. Source version declarations do not establish feed availability or compatibility with other ABP/MudBlazor versions. See [version evidence](adoption.md#establish-version-evidence), the [package map](packages.md), and [release notes](release-notes.md).
 
 ## 1. Inventory the existing integration
 
