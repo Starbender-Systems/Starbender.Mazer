@@ -23,7 +23,7 @@ public class MazerServerIntegrationModule : AbpModule
 
 Add the adapter to the existing application `[DependsOn]`. Select the themes and route layout as described in [Blazor layout](blazor-layout.md) and [MVC](mvc.md) when migrating from an explicit prior default. Extend `BlazorMazerBundles` for interactive pages and `MazerBundles` for MVC/account pages; see [assets](assets.md).
 
-For a .NET 10 Razor Components host like the Server demo, keep its existing `AddRazorComponents().AddInteractiveServerComponents()` setup, endpoint mapping, authentication and ABP initialization. The following host document illustrates the asset and render-mode placement; its `Routes` is the application router:
+For a .NET 11 Razor Components host like the Server demo, keep its existing `AddRazorComponents().AddInteractiveServerComponents()` setup, endpoint mapping, authentication and ABP initialization. The following host document illustrates the asset and render-mode placement; its `Routes` is the application router:
 
 <!-- recipe-check: AppServer.razor -->
 ```razor

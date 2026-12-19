@@ -2,13 +2,19 @@
 
 ## 1.1.1 (unreleased)
 
-This source checkout prepares the Mazer patch version **1.1.1**, advancing from **1.1.0** across all seven packages in the [package map](packages.md). Assembly and file versions advance to **1.1.1.0**. Package readmes, the consumer catalog, installation examples, and coding-agent guidance now use the same version.
+This source checkout prepares Mazer **1.1.1**, advancing from **1.1.0** across all seven packages in the [package map](packages.md). Assembly and file versions advance to **1.1.1.0**. Package readmes, the consumer catalog, installation examples, and coding-agent guidance now use the same version.
 
-The compatibility baseline remains **.NET 10**, **ABP 10.0.2**, and **MudBlazor 8.6.0**. The patch preparation changes version metadata and documentation; no runtime API or database migration is required. The current source also includes the demo Moment update to **2.31.0** and the shared consumer plugin's Claude Code and Copilot support described below.
+All seven packages now target **.NET 11** instead of .NET 10. Retarget every consuming project to `net11.0`, install the .NET 11 SDK on build agents, and update deployed hosts to the ASP.NET Core 11 runtime. Applications that still target .NET 10 need a compatible earlier build. ABP **10.0.2** and MudBlazor **8.6.0** remain unchanged.
+
+The theme packages use ASP.NET Core **11.0.1**. Align any direct references to Blazor, WebAssembly authentication, OpenID Connect, and WebUtilities in consuming applications. The demos use EF Core **11.0.1** for the SQL Server provider and tooling. No schema migration was added. The demo Moment update to **2.31.0** and the shared consumer plugin's Claude Code and Copilot support are described below.
 
 When the selected build is available in your configured feed, align all directly referenced Mazer packages across server, client, and account/AuthServer projects to the same version. Development publishing uses versions such as `1.1.1-prerelease-<run>`. Rebuild and run the application's established checks, including any explicitly pinned assembly versions. See [installation](installation.md) for theme adoption and replacement.
 
 Publication follows the existing development-to-main release process; this preparation does not establish package-feed availability. Bundle provenance records the source revision used for packaging. To recover from an application upgrade, restore its previous Mazer references and lockfiles together, then restore and rebuild.
+
+## Consumer plugin 0.3.2 (unreleased)
+
+The bundled guides and shared skill now specify .NET 11 as the minimum target for the current source. The consumer recipe checker also builds and runs on .NET 11.
 
 ## Consumer plugin 0.3.1 (unreleased)
 

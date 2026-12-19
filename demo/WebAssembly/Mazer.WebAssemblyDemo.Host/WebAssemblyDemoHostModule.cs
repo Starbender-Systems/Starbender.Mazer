@@ -391,7 +391,6 @@ public class WebAssemblyDemoHostModule : AbpModule
 
         if (env.IsDevelopment())
         {
-            app.UseWebAssemblyDebugging();
             app.UseDeveloperExceptionPage();
         }
 

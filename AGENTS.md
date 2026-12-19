@@ -31,7 +31,7 @@ Review applicable nested `AGENTS.md` files and [.github/instructions](.github/in
 
 ## Repository-specific context
 
-Starbender.Mazer provides .NET 10 ABP theme packages under `src/` and integration demos under `demo/`. [DEVELOPING.md](DEVELOPING.md) documents package boundaries, central dependency files, demo setup, and validation limits.
+Starbender.Mazer provides .NET 11 ABP theme packages under `src/` and integration demos under `demo/`. [DEVELOPING.md](DEVELOPING.md) documents package boundaries, central dependency files, demo setup, and validation limits.
 
 The library-owned [consumer catalog](docs/consumers/index.md) maps packages and capabilities to integration recipes. Keep it and the consumer plugin current with relevant API changes; [maintenance](docs/consumers/maintenance.md) documents recipe compilation, inventory validation, and portable packaging.
 
